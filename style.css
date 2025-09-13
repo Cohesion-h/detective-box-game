@@ -1,0 +1,204 @@
+:root {
+  --brown: #8B4513;
+  --tan: #D2B48C;
+  --cream: #F5F5DC;
+  --red: #DC143C;
+  --font-main: 'Amiri', serif;
+  --font-typewriter: 'Courier New', monospace;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: #3d3d3d;
+  color: #fff;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.hidden { display: none !important; }
+
+#start-screen {
+  text-align: center;
+}
+
+#start-screen h1 {
+  font-size: 4rem;
+  color: var(--tan);
+}
+
+#start-button {
+  background-color: var(--brown);
+  color: var(--cream);
+  border: 2px solid var(--tan);
+  padding: 15px 30px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#start-button:hover {
+  background-color: var(--tan);
+  color: var(--brown);
+}
+
+#game-board {
+  width: 100%;
+  height: 100%;
+  background-image: url('corkboard.jpg'); /* You need to provide this image */
+  background-size: cover;
+  position: relative;
+}
+
+#board {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.case-file {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    cursor: pointer;
+    background-image: url('folder_icon.png'); /* You need to provide this image */
+    background-size: contain;
+    background-repeat: no-repeat;
+    text-align: center;
+    padding-top: 100px; /* Push text below icon */
+    color: white;
+    font-weight: bold;
+}
+
+.case-file.solved .icon::after {
+    content: '✓';
+    color: green;
+    font-size: 3rem;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255,255,255,0.8);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    line-height: 50px;
+}
+
+#modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#modal-content {
+  background-color: var(--cream);
+  color: #000;
+  padding: 20px;
+  border-radius: 10px;
+  width: 80%;
+  max-width: 1000px;
+  height: 80%;
+  overflow-y: auto;
+  position: relative;
+  border: 5px solid var(--brown);
+}
+
+#close-modal {
+  position: absolute;
+  top: 10px;
+  left: 20px;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+#evidence-cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+}
+
+.card {
+  background-color: #fff;
+  border: 1px solid #ccc;
+  padding: 15px;
+  width: 200px;
+  min-height: 150px;
+  box-shadow: 3px 3px 5px rgba(0,0,0,0.2);
+  position: relative;
+  font-family: var(--font-typewriter);
+}
+
+.card.quran {
+    background-color: #e8f5e9; /* Light green for Quranic verses */
+}
+
+.card-pin {
+    width: 15px;
+    height: 15px;
+    background-color: var(--red);
+    border-radius: 50%;
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 1px solid #fff;
+}
+
+.card img {
+  max-width: 100%;
+}
+
+#conclusion-section {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px dashed var(--brown);
+    text-align: center;
+}
+
+#conclusion-section button {
+    background-color: var(--brown);
+    color: var(--cream);
+    border: 2px solid var(--tan);
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+.conclusion-text {
+    font-style: italic;
+    font-size: 1.2rem;
+    margin: 10px;
+}
+
+.comparison-text {
+    margin-top: 15px;
+    padding: 10px;
+    background: var(--tan);
+    color: var(--brown);
+    border-radius: 5px;
+}
+
+/* For drawing the red thread */
+svg.line-connector {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Allows clicking through the SVG */
+    z-index: -1;
+}
+
