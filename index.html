@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صندوقة المحقق</title>
+  <link rel="icon" href="logo.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="start-screen">
+    <h1>صندوقة المحقق</h1>
+    <p>قضية الحضارة المفقودة</p>
+    <button id="start-button">ابدأ التحقيق</button>
+  </div>
+
+  <div id="game-board" class="hidden">
+    <div id="board"></div>
+    <div id="characters">
+        <div class="character" id="abdullah">
+            <img src="abdullah_avatar.png" alt="Abdullah">
+            <p>عبدالله</p>
+        </div>
+        <div class="character" id="fares">
+            <img src="fares_avatar.png" alt="Fares">
+            <p>فارس</p>
+        </div>
+    </div>
+    <div id="case-files-container"></div>
+  </div>
+
+  <div id="modal" class="hidden">
+    <div id="modal-content">
+      <button id="close-modal">&times;</button>
+      <div id="evidence-cards-container"></div>
+      <div id="conclusion-section"></div>
+    </div>
+  </div>
+
+  <script src="game_data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
